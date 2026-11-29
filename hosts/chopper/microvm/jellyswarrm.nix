@@ -7,8 +7,8 @@
     ];
     config = {
       microvm = {
-        vcpu = 2;
-        mem = 3072;
+        vcpu = 4;
+        mem = 6144;
         vsock.cid = 5;
         interfaces = [
           {
