@@ -60,39 +60,16 @@ in
     "buildbot.${domain}" = helpers.mkVirtualHost config.services.nixbot.port;
   };
 
-  programs.ssh.extraConfig = ''
-    Host eu.nixbuild.net
-      ServerAliveInterval 60
-      IdentityFile /root/.ssh/nixbuild
-  '';
-
-  programs.ssh.knownHosts.nixbuild = {
-    hostNames = [ "eu.nixbuild.net" ];
-    publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPIQCZc54poJ8vqawd8TraNryQeJnvH1eLpIDgbiqymM";
-  };
-
   nix.distributedBuilds = true;
   nix.buildMachines = [
-    # {
-    #   hostName = "superintendent";
-    #   protocol = "ssh-ng";
-    #   sshUser = "nix";
-    #   systems = [
-    #     "aarch64-linux"
-    #   ];
-    #   maxJobs = 4;
-    #   supportedFeatures = [
-    #     "big-parallel"
-    #     "kvm"
-    #     "nixos-test"
-    #   ];
-    # }
     {
-      hostName = "eu.nixbuild.net";
+      hostName = "superintendent";
+      protocol = "ssh-ng";
+      sshUser = "nix";
       systems = [
         "aarch64-linux"
       ];
-      maxJobs = 100;
+      maxJobs = 4;
       supportedFeatures = [
         "big-parallel"
         "kvm"
