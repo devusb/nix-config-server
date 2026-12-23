@@ -298,6 +298,25 @@ with lib;
     };
   };
 
+  # port mapping for tailscale on server hosts and tomservo
+  services.miniupnpd = {
+    enable = true;
+    externalInterface = "wan0";
+    internalIPs = [
+      "server"
+      "lan"
+    ];
+    natpmp = true;
+    upnp = false;
+    appendConfig = ''
+      allow 49152-65535 192.168.20.0/23 41641
+      allow 49152-65535 192.168.10.110/32 41641
+      deny 0-65535 0.0.0.0/0 0-65535
+    '';
+  };
+  systemd.services.miniupnpd.after = [ "network-online.target" ];
+  systemd.services.miniupnpd.wants = [ "network-online.target" ];
+
   services.kea =
     let
       socket4Config = {
