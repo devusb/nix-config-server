@@ -189,7 +189,6 @@ in
     ProtectHome = true;
 
     IPAddressAllow = [
-      "any"
       "192.168.1.148"
     ];
     IPAddressDeny = [
