@@ -190,6 +190,7 @@ in
 
     IPAddressAllow = [
       "192.168.1.148"
+      "192.168.1.81"
     ];
     IPAddressDeny = [
       "10.0.0.0/8"
