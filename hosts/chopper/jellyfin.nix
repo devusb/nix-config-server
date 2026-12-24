@@ -45,7 +45,6 @@
     ProtectHome = true;
 
     IPAddressAllow = [
-      "any"
       "192.168.10.137"
       "192.168.20.109"
     ];
