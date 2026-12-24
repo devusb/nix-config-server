@@ -10,6 +10,7 @@
     funnel = true;
     authKeyFile = "/run/secrets/ts_key";
   };
+  services.tailscale.port = 0;
 
   services.atticd = {
     enable = true;

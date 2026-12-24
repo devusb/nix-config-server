@@ -15,6 +15,7 @@ in
     funnel = true;
     authKeyFile = "/run/secrets/ts_key";
   };
+  services.tailscale.port = 0;
 
   services.atuin = {
     enable = true;
