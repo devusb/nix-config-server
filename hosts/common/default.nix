@@ -9,6 +9,10 @@
 
   sops = {
     defaultSopsFile = ../../secrets/default.yaml;
+    age = {
+      keyFile = lib.mkDefault "/var/lib/sops-nix/key.txt";
+      generateKey = true;
+    };
     secrets.attic_pull = {
       mode = "0444";
     };

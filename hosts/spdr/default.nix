@@ -87,6 +87,7 @@ in
   };
 
   sops.age.sshKeyPaths = map (x: "/persist" + x.path) config.services.openssh.hostKeys;
+  sops.age.keyFile = "/persist/var/lib/sops-nix/key.txt";
 
   sops.secrets.mhelton_password = {
     neededForUsers = true;
