@@ -398,6 +398,26 @@
         "type": "github"
       }
     },
+    "istock-check": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798489094,
+        "narHash": "sha256-+6LacQxanlynYEhj9YhuQah5mahwZh5Cp18RdXKuuqY=",
+        "ref": "refs/heads/main",
+        "rev": "7a458523afa1f9fdaa8bbebad4ba79795d24abf3",
+        "revCount": 19,
+        "type": "git",
+        "url": "ssh://git@github.com/devusb/istock-check"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/devusb/istock-check"
+      }
+    },
     "jellyswarrm": {
       "inputs": {
         "flake-utils": "flake-utils_3",
@@ -823,6 +843,7 @@
         "disko": "disko",
         "flake-parts": "flake-parts_2",
         "impermanence": "impermanence",
+        "istock-check": "istock-check",
         "jellyswarrm": "jellyswarrm",
         "microvm": "microvm",
         "nix-packages": "nix-packages",

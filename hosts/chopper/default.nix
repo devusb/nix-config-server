@@ -26,6 +26,7 @@ let
     "stump"
     "heb_mcp"
     "jellyswarrm"
+    "istock_check"
   ];
   domain = "chopper.devusb.us";
   caddyHelpers = import ../../lib/caddy-helpers.nix { inherit domain; };
@@ -57,6 +58,7 @@ let
     ./ollama.nix
     ./stump.nix
     ./heb-mcp.nix
+    ./istock-check.nix
     ./microvm
   ];
 in

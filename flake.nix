@@ -58,6 +58,10 @@
       url = "github:LLukas22/Jellyswarrm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    istock-check = {
+      url = "git+ssh://git@github.com/devusb/istock-check";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
