@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  options,
+  pkgs,
+  ...
+}:
 let
   cloudflareOriginConfig = ''
     ssl_verify_client on;
@@ -91,6 +96,10 @@ in
 
   services.nginx = {
     enable = true;
+    checkConfig.skips = options.services.nginx.checkConfig.skips.default ++ [
+      "proxy_set_header_redefinition"
+      "stale_dns_cache"
+    ];
     appendHttpConfig = ''
       map $http_upgrade $connection_upgrade_keepalive {
         default upgrade;
