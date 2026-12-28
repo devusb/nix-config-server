@@ -19,10 +19,6 @@ in
     '';
   };
 
-  hardware.raspberry-pi."4" = {
-    fkms-3d.enable = true;
-  };
-
   networking.hostName = "gaia1";
 
   # tailscale
