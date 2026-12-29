@@ -39,6 +39,17 @@ in
   };
   services.zfs.trim.enable = true;
 
+  fileSystems."/var/lib/plex" = {
+    device = "media/plex";
+    fsType = "zfs";
+    options = [ "nofail" ];
+  };
+  fileSystems."/var/lib/jellyfin" = {
+    device = "media/jellyfin";
+    fsType = "zfs";
+    options = [ "nofail" ];
+  };
+
   # erase your darlings
   boot.initrd.systemd.services.rollback = {
     description = "Rollback root filesystem to a pristine state on boot";
@@ -57,8 +68,6 @@ in
     directories = [
       "/etc/nixos"
       "/var/lib/tailscale"
-      "/var/lib/plex"
-      "/var/lib/jellyfin"
       "/var/lib/acme"
       "/var/lib/zz-sdjson"
       "/var/log"
@@ -170,15 +179,17 @@ in
     openFirewall = true;
     package = pkgs.plexpass;
   };
+  systemd.services.plex.unitConfig.RequiresMountsFor = [ "/var/lib/plex" ];
 
   services.jellyfin = {
     enable = true;
+    cacheDir = "/var/lib/jellyfin/cache";
   };
+  systemd.services.jellyfin.unitConfig.RequiresMountsFor = [ "/var/lib/jellyfin" ];
   systemd.services.jellyfin.serviceConfig = {
     ProtectSystem = lib.mkForce "strict";
     ReadWritePaths = [
       "/var/lib/jellyfin"
-      "/var/cache/jellyfin"
     ];
 
     TemporaryFileSystem = [ "/var/lib:ro" ];
