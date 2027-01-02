@@ -65,6 +65,9 @@ final: prev: {
     }
   );
 
+  # https://github.com/NixOS/nixpkgs/pull/610270
+  targetcli-fb = prev.targetcli-fb.overrideAttrs { pname = "targetcli"; };
+
   fish = prev.fish.overrideAttrs {
     doCheck = false;
   };
