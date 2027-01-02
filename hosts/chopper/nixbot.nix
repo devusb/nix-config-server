@@ -49,6 +49,12 @@ in
     ];
 
     nginx.enable = false;
+
+    packages.nix-eval-jobs = pkgs.nix-eval-jobs.overrideAttrs (old: {
+      passthru = (old.passthru or { }) // {
+        nix = pkgs.nixVersions.nixComponents_2_36.nix-cli;
+      };
+    });
   };
 
   systemd.services.nixbot = {
